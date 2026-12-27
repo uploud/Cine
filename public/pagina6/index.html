@@ -147,7 +147,7 @@ footer{background:#05070f;color:#aab1c6;text-align:center;padding:40px 20px;font
 <section class="az" id="como"><div class="w">
   <span class="tg">Como funciona</span><h2>Veja a WinTube <b>Fazendo Um Vídeo</b></h2>
   <p class="sb">Aperte o play e assista com som. Em três minutos você conhece o aplicativo por dentro.</p>
-  <div class="tel" id="tel"><video src="/pagina6/midia/vsl.mp4" poster="/pagina6/midia/vsl.jpg" playsinline preload="none"></video><button type="button" aria-label="Assistir ao vídeo com som"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15l12-7.500z"/></svg></button></div>
+  <div class="tel" id="tel"><video src="/pagina6/midia/vsl.mp4" poster="/pagina6/midia/vsl.jpg" playsinline preload="none" controlslist="nodownload"></video><button type="button" aria-label="Assistir ao vídeo com som"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15l12-7.500z"/></svg></button></div>
   <div class="cta"><a class="bt" href="#oferta">Quero garantir agora <svg><use href="#s"/></svg></a><p>Garantia de 7 dias · Pagamento único</p></div>
 </div></section>
 
@@ -212,7 +212,7 @@ footer{background:#05070f;color:#aab1c6;text-align:center;padding:40px 20px;font
   // vídeos curtos em repetição: tocam só quando aparecem
   if (!calmo) { const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 }); document.querySelectorAll('video[data-l]').forEach(v => o.observe(v)) }
   // vídeo de como funciona
-  const t = $('#tel'), tv = t.querySelector('video'); t.querySelector('button').addEventListener('click', () => { t.classList.add('on'); tv.controls = true; tv.play(); tv.focus() })
+  const t = $('#tel'), tv = t.querySelector('video'); t.querySelector('button').addEventListener('click', () => { t.classList.add('on'); tv.controls = true; tv.play(); tv.focus() }); tv.addEventListener('contextmenu', e => e.preventDefault())
   // depoimentos
   const tr = $('#tr'), a = $('.se.a'), d = $('.se.d'), st = () => { a.disabled = tr.scrollLeft < 10; d.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 10 }
   const ir = s => tr.scrollBy({ left: s * 564, behavior: calmo ? 'auto' : 'smooth' }); a.addEventListener('click', () => ir(-1)); d.addEventListener('click', () => ir(1)); tr.addEventListener('scroll', st, { passive: true }); st()
